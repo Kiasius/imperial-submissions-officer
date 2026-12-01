@@ -1,0 +1,1 @@
+ALTER TABLE `tracking_sources` ADD `credential_id` text REFERENCES tracking_credentials(id);

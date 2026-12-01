@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-core:
+    name: Typecheck, Lint & Core Tests (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check build and release script syntax
+        run: |
+          node --check desktop/scripts/build-main.mjs
+          node --check desktop/scripts/package-release.mjs
+
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Core unit tests (UTC)
+        env:
+          TZ: UTC
+        run: npx tsx --test tests/*.test.ts
+
+      - name: Core unit tests (America/New_York)
+        env:
+          TZ: America/New_York
+        run: npx tsx --test tests/*.test.ts
+
+      - name: Build SSR bundle for contract verification
+        run: npm run build
+
+      - name: Rendered HTML & product contract tests
+        run: node --test tests/rendered-html.test.mjs
+
+  verify-desktop-macos:
+    name: Desktop Build & Runtime Tests (macOS arm64)
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Desktop runtime tests (UTC)
+        env:
+          TZ: UTC
+        run: npm run desktop:test
+
+      - name: Desktop runtime tests (Asia/Shanghai)
+        env:
+          TZ: Asia/Shanghai
+        run: npm run desktop:test
+
+      - name: Desktop runtime tests (UTC+14 Pacific/Kiritimati)
+        env:
+          TZ: Pacific/Kiritimati
+        run: npm run desktop:test
+
+      - name: Build desktop renderer and main bundle
+        run: npm run desktop:build
+
+      - name: Verify native better-sqlite3 runtime loading
+        run: |
+          node -e 'const Database = require("better-sqlite3"); const db = new Database(":memory:"); db.exec("CREATE TABLE t (id INTEGER PRIMARY KEY); INSERT INTO t VALUES (1);"); const row = db.prepare("SELECT id FROM t").get(); if (row.id !== 1) process.exit(1); db.close(); console.log("SQLite native module OK");'

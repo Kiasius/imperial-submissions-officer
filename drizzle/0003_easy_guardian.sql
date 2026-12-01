@@ -1,0 +1,1 @@
+ALTER TABLE `submissions` ADD `website_status_at` integer;

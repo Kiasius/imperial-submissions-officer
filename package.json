@@ -1,0 +1,114 @@
+{
+  "name": "imperial-submissions-officer",
+  "version": "0.1.0",
+  "description": "A local-first macOS desktop tracker for academic manuscript submissions, review timelines, and journal partition analytics.",
+  "author": "Keping Ruan (阮柯平) (also known as Kiasius Reis)",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://github.com/Kiasius/imperial-submissions-officer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kiasius/imperial-submissions-officer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Kiasius/imperial-submissions-officer/issues"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext dev",
+    "build": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext build",
+    "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
+    "test": "npm run build && node --test tests/*.test.mjs && tsx --test tests/*.test.ts",
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern desktop-dist --ignore-pattern release",
+    "db:generate": "drizzle-kit generate",
+    "desktop:build": "vite build --config desktop/vite.config.ts && node desktop/scripts/build-main.mjs",
+    "desktop:start": "npm run desktop:build && electron desktop-dist/main/main.cjs",
+    "desktop:package": "npm run desktop:build && electron-builder --mac dir",
+    "desktop:release": "node desktop/scripts/package-release.mjs",
+    "desktop:test": "tsx --test desktop/tests/*.test.ts"
+  },
+  "dependencies": {
+    "better-sqlite3": "13.0.3",
+    "drizzle-orm": "0.45.2",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.37.1",
+    "@eslint/js": "9.39.4",
+    "@next/eslint-plugin-next": "16.2.6",
+    "@tailwindcss/postcss": "4.2.1",
+    "@types/better-sqlite3": "9.6.0",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "@vitejs/plugin-rsc": "0.5.26",
+    "drizzle-kit": "0.31.10",
+    "electron": "43.3.0",
+    "electron-builder": "26.15.3",
+    "esbuild": "0.28.0",
+    "eslint": "9.39.4",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "16.4.0",
+    "react-server-dom-webpack": "19.2.6",
+    "tailwindcss": "4.2.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.59.3",
+    "tsx": "4.22.1",
+    "vinext": "1.0.0-beta.2",
+    "vite": "8.0.13",
+    "wrangler": "4.92.0"
+  },
+  "type": "module",
+  "main": "desktop-dist/main/main.cjs",
+  "build": {
+    "appId": "com.academicsubmission.manager",
+    "productName": "Imperial Submissions Officer",
+    "copyright": "Copyright © 2026 Keping Ruan (阮柯平 / Kiasius Reis). All rights reserved.",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop-dist/**/*",
+      "!desktop-dist/**/*.map",
+      "node_modules/better-sqlite3/**/*",
+      "!node_modules/better-sqlite3/deps/**/*",
+      "!node_modules/better-sqlite3/src/**/*",
+      "!node_modules/better-sqlite3/prebuilds/linux*",
+      "!node_modules/better-sqlite3/prebuilds/win32*",
+      "node_modules/bindings/**/*",
+      "node_modules/file-uri-to-path/**/*",
+      "LICENSE",
+      "NOTICE",
+      "desktop/assets/ASSETS_LICENSE.md",
+      "USER_GUIDE.md",
+      "package.json"
+    ],
+    "extraResources": [
+      { "from": "LICENSE", "to": "LICENSE" },
+      { "from": "NOTICE", "to": "NOTICE" },
+      { "from": "desktop/assets/ASSETS_LICENSE.md", "to": "ASSETS_LICENSE.md" }
+    ],
+    "asarUnpack": [
+      "node_modules/better-sqlite3/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "desktop/assets/app-icon.png",
+      "extendInfo": {
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": false,
+          "NSAllowsLocalNetworking": false
+        }
+      },
+      "target": [
+        "dir"
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+Imperial Submissions Officer
+Copyright © 2026 Keping Ruan (阮柯平). All rights reserved.
+Author & Rights Holder: Keping Ruan (阮柯平), also known as Kiasius Reis.
+Repository: https://github.com/Kiasius/imperial-submissions-officer
+
+================================================================================
+1. Software License
+================================================================================
+
+This software is governed by the Non-Commercial Source-Available License in the
+root `LICENSE` file. Commercial use, hosted/SaaS operation, resale,
+sublicensing, and unauthorized redistribution are strictly prohibited without
+prior written permission from Keping Ruan (阮柯平 / Kiasius Reis).
+
+================================================================================
+2. Brand Identity and Visual Assets (All Rights Reserved)
+================================================================================
+
+All brand names, visual marks, icons, emblems, and promotional graphics —
+including but not limited to:
+
+- The name "Imperial Submissions Officer"
+- `desktop/assets/app-icon.png`
+- `desktop/renderer/public/brand-logo.png`
+- `public/brand-logo.png`
+- `public/og.png`
+
+are Copyright © 2026 Keping Ruan (阮柯平). All rights reserved, and are the
+exclusive property of Keping Ruan (阮柯平 / Kiasius Reis).
+See `desktop/assets/ASSETS_LICENSE.md` for full terms.
+
+================================================================================
+3. Third-Party Trademarks, Non-Affiliation, and User Compliance
+================================================================================
+
+Imperial Submissions Officer is an independent local desktop utility for
+researchers. It is NOT affiliated with, endorsed by, sponsored by, or
+officially connected to any publisher, indexing service, or academic platform,
+including:
+
+- Clarivate, Web of Science, and Journal Citation Reports (JCR)
+- XR-Scholar (新锐期刊分区表)
+- Elsevier and Aries Systems Corporation (Editorial Manager)
+- Springer Nature (SNAPP)
+- ScholarOne Manuscripts
+- Taylor & Francis Group (Submission Portal)
+- Research Square
+- MDPI (SuSy)
+- SSRN
+- ORCID
+
+All third-party names, logos, journal titles, and trademarks belong to their
+respective owners and are referenced solely for descriptive interoperability.
+
+No proprietary third-party journal ranking databases (such as Clarivate JCR or
+XR-Scholar tables) are distributed with this repository or its prebuilt
+releases. Any optional local metadata catalogue imported by the user remains
+the user's sole responsibility. Users remain solely responsible for complying
+with the Terms of Service, acceptable use policies, and data licensing
+agreements of every third-party publisher, portal, or data provider they access.
+
+================================================================================
+4. Third-Party Open-Source Components
+================================================================================
+
+This application builds on third-party open-source packages (including
+Electron, Chromium, React, better-sqlite3, Drizzle ORM, Vite, esbuild, and
+TypeScript), each governed by its respective open-source license.
+
+Prebuilt macOS release distributions include the complete required upstream
+license and copyright notices under `third-party-licenses/` (and inside
+`Imperial Submissions Officer.app/Contents/Resources/third-party-licenses/`),
+including `LICENSE.electron.txt`, `LICENSES.chromium.html`, and
+`THIRD_PARTY_LICENSES.txt` (with the Apache License 2.0 text for Drizzle ORM
+and MIT notices for bundled runtime packages).

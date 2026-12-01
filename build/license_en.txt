@@ -1,0 +1,26 @@
+Imperial Submissions Officer — Non-Commercial Source-Available License
+
+Copyright © 2026 Keping Ruan (阮柯平) (also known as Kiasius Reis). All rights reserved.
+
+This software and its source code, executable binaries, user interface,
+documentation, visual assets, and accompanying materials are proprietary and
+retained exclusively by Keping Ruan (阮柯平 / Kiasius Reis).
+
+PERMITTED USE
+You may install and run this software solely for personal, individual academic
+research, or non-commercial evaluation on devices you own or control.
+
+PROHIBITED USES
+Without prior express written permission from Keping Ruan (阮柯平 / Kiasius Reis),
+you must not use this software for any commercial, for-profit, paid, enterprise,
+or hosted/SaaS purpose; sell, rent, lease, sublicense, mirror, or redistribute
+copies or binaries; distribute derivative works; reuse brand icons or logos; or
+remove copyright and attribution notices.
+
+NO WARRANTY
+This software is provided "as is", without warranty of any kind, to the fullest
+extent permitted by applicable law.
+
+Full terms: see the LICENSE, NOTICE, ASSETS_LICENSE.md, and
+third-party-licenses/ files included with this distribution or at
+https://github.com/Kiasius/imperial-submissions-officer

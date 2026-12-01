@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imperial Submissions Officer 使用说明书</title>
+  <style>
+    :root { color-scheme: light; --ink:#172b49; --muted:#66788d; --line:#dfe7ee; --teal:#16887f; --navy:#122849; --paper:#fff; --canvas:#f4f7fa; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--canvas); color:var(--ink); font:16px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    header { position:sticky; top:0; z-index:4; padding:22px clamp(24px,5vw,64px); background:rgba(18,40,73,.97); color:white; box-shadow:0 4px 20px rgba(18,40,73,.18); }
+    header h1 { margin:0; font-size:25px; letter-spacing:-.02em; }
+    header p { margin:3px 0 0; color:#b9c8da; font-size:13px; }
+    .layout { width:min(1160px,calc(100% - 32px)); margin:28px auto 64px; display:grid; grid-template-columns:240px minmax(0,1fr); gap:24px; align-items:start; }
+    nav { position:sticky; top:112px; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--paper); box-shadow:0 8px 28px rgba(35,55,82,.05); }
+    nav strong { display:block; margin-bottom:8px; color:var(--navy); }
+    nav a { display:block; padding:5px 7px; border-radius:6px; color:#587089; text-decoration:none; font-size:13px; }
+    nav a:hover { background:#edf7f5; color:var(--teal); }
+    main { padding:clamp(25px,5vw,56px); border:1px solid var(--line); border-radius:16px; background:var(--paper); box-shadow:0 12px 42px rgba(35,55,82,.06); }
+    section { scroll-margin-top:112px; }
+    h2 { margin:38px 0 10px; padding-top:6px; border-top:1px solid #edf1f4; color:var(--navy); font-size:21px; }
+    section:first-child h2 { margin-top:0; border:0; }
+    h3 { margin:22px 0 4px; font-size:16px; }
+    p,li { color:#445970; }
+    code { padding:2px 6px; border-radius:5px; background:#eef3f6; color:#1d5f6b; }
+    .sample { padding:17px 19px; border:1px solid #bfe2da; border-left:5px solid var(--teal); border-radius:10px; background:#f0faf7; }
+    .warning { padding:14px 17px; border:1px solid #efd7a8; border-radius:9px; background:#fff9ee; }
+    footer { margin-top:42px; padding-top:20px; border-top:1px solid var(--line); color:#8492a2; font-size:12px; text-align:center; }
+    @media(max-width:780px){ .layout{display:block;width:min(100% - 20px,760px);margin-top:10px} nav{position:static;margin-bottom:10px;columns:2} nav strong{column-span:all} main{padding:24px 18px} header{position:static} }
+    @media print { header,nav{display:none}.layout{display:block;width:100%;margin:0}main{border:0;box-shadow:none;padding:0} }
+  </style>
+</head>
+<body>
+  <header><h1>Imperial Submissions Officer 使用说明书</h1><p>Version 0.1.0 · Keping Ruan (阮柯平 / Kiasius Reis)</p></header>
+  <div class="layout">
+    <nav><strong>目录</strong><a href="#sample">测试样例</a><a href="#start">五分钟上手</a><a href="#dashboard">Dashboard</a><a href="#create">新建论文与投稿</a><a href="#accounts">连接平台</a><a href="#sync">同步</a><a href="#timeline">状态时间线</a><a href="#merge">多次投稿与合并</a><a href="#manage">归档与删除</a><a href="#backup">备份与恢复</a><a href="#privacy">数据隔离</a><a href="#trouble">常见问题</a></nav>
+    <main>
+      <section id="sample"><h2>首次启动演示样例（Demo）</h2><div class="sample"><strong>这是完全虚构的演示数据。</strong><p>全新安装的应用第一次启动（本地数据库为空）时，会自动创建三篇标有 <code>FICTIONAL SAMPLE</code> 的虚构演示论文（<code>SAMPLE-001</code>–<code>SAMPLE-003</code>），共含五次期刊投稿（覆盖直接拒稿、外审拒稿、Major Revision 返修期限、超 12 周外审等待与已录用记录）以及虚构的 JCR / 新锐分区示例元数据，便于立即体验完整工作台与分析界面。</p></div><p>样例展示 Paper → multiple Submissions → Status Events 的三层关系，可随时编辑或删除，删除后不会重新生成；已有真实数据的本地数据库升级时也不会自动写入样例。</p></section>
+      <section id="start"><h2>五分钟上手</h2><ol><li>在 Dashboard 选择内置演示论文（<code>SAMPLE-001</code>–<code>SAMPLE-003</code>），查看 Status date、Days in status、12+ 周提醒和 Deadline。</li><li>在右侧 Submission history 切换同一论文的多刊投稿记录。</li><li>在完整 Timeline 中比较 journal event date 和 detected date。</li><li>尝试 Manual update 和时间线 Edit。</li><li>切换 Active、Revision、Rejected、Archived 筛选。</li><li>打开 Submission analytics 查看审稿漏斗、耗时分布与分区统计（可选在本地目录放入 <code>journal-catalogue.json</code>）。</li><li>点击 Back up data 导出 JSON。</li></ol></section>
+      <section id="dashboard"><h2>Dashboard 与表格</h2><ul><li><strong>Status</strong> 同时保留平台原文和内部标准状态。</li><li><strong>Status date</strong> 是期刊事件日期，不是软件发现日期。</li><li><strong>Days in status</strong> 从 Status date 计算。</li><li><strong>Attempts</strong> 是同一论文累计投稿次数。</li><li><strong>Last checked</strong> 是最近检查时间。</li></ul><p>可以拖动表头改变顺序，拖动列边缘调整宽度；Reset layout 恢复默认值。侧栏可以调整宽度或完全隐藏。</p></section>
+      <section id="create"><h2>新建论文与投稿</h2><ol><li>创建 Paper，填写标题和内部编号。</li><li>创建或选择 Journal。</li><li>创建 Submission，并关联 Paper 与 Journal。</li><li>填写投稿编号、日期、追踪 URL 和当前状态。</li></ol><p>同一篇论文的状态变化应进入同一个 Submission 时间线，不应创建成多篇论文。</p></section>
+      <section id="accounts"><h2>连接期刊平台</h2><p>在 Accounts 中添加 ScholarOne、Editorial Manager、Snapp、Taylor & Francis、MDPI 或 Research Square。每个 ScholarOne 期刊使用独立 Cookie；Snapp 账户可以关联多个稿件 URL；Taylor & Francis 支持多个账户。</p><div class="warning">第一次登录可能需要人工操作。遇到 MFA、CAPTCHA 或额外验证时必须人工完成，应用不会绕过平台安全控制。</div></section>
+      <section id="sync"><h2>同步</h2><ul><li>Sync now：同步一个账户。</li><li>Sync all active：同步所有有可用连接的活跃稿件。</li><li>Scheduled sync：设置后台周期。</li><li>Finish login：人工登录后确认会话。</li></ul><p>无法追踪的投稿只显示有效操作，例如打开 URL、修改连接或手动更新。</p></section>
+      <section id="timeline"><h2>状态时间线</h2><p>时间线按期刊事件日期排序。Detected at 只是软件发现时间；重复扫描相同事件不会生成重复节点。期刊后来提供更准确的日期时可改进自动推测，人工修改保持优先。</p></section>
+      <section id="merge"><h2>多次投稿与合并</h2><p>一篇 Paper 可以有多个期刊 Submission。跨期刊标题相似只提示可能重复，不会自动合并。Merge Manuscripts 会保留每个期刊独立的投稿与状态历史，再按时间放入同一 Paper 生命周期。</p></section>
+      <section id="manage"><h2>期限、归档与删除</h2><ul><li>Deadline 可以添加、修改或完成。</li><li>Archive 隐藏已结束记录但保留历史。</li><li>Delete submission 永久删除该投稿、状态、期限和通信。</li><li>Disconnect journal account 会删除该账户导入的投稿和相关历史。</li></ul><p>删除样例时，请删除其两次 sample submission。重要数据删除前先导出备份。</p></section>
+      <section id="backup"><h2>备份与恢复</h2><p>Back up data 导出完整 JSON；Import existing backup 导入备份。备份可能包含敏感论文资料，应妥善保管。密码、Cookie 和加密密钥不会写入普通投稿导出文件。</p></section>
+      <section id="privacy"><h2>本地数据</h2><p>论文数据库、加密凭据和浏览器会话保存在 macOS <code>Application Support</code> 下的应用专属目录中，不会写入普通投稿导出文件。请使用 Back up data 创建可迁移备份。</p></section>
+      <section id="trouble"><h2>常见问题</h2><h3>要求重新登录</h3><p>点击 Re-login，正常登录后点击 Finish login。</p><h3>状态为 Unknown</h3><p>平台原始状态仍会保留，可人工校正标准状态。</p><h3>状态日期为空</h3><p>先同步并查看平台历史；平台确实不提供时再人工修正。检测日期不会冒充事件日期。</p><h3>macOS 阻止打开</h3><p>公开发布包采用本地 Ad-Hoc 签名，未经 Apple Developer ID 公证。核对 SHA-256 后，可在终端执行 <code>xattr -cr "/Applications/Imperial Submissions Officer.app"</code>，或在系统设置 -> 隐私与安全性中点击“仍要打开”。</p></section>
+      <footer>Copyright © 2026 Keping Ruan (阮柯平) (also known as Kiasius Reis). All rights reserved.<br>Personal &amp; academic non-commercial use only. Commercial use and unauthorized redistribution strictly prohibited.</footer>
+    </main>
+  </div>
+</body>
+</html>

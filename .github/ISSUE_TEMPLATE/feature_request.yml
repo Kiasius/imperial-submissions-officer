@@ -1,0 +1,24 @@
+name: Feature Request
+description: Suggest a new publisher connector, analytics view, or workflow improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Workflow Need
+      description: Describe the academic submission tracking problem this would solve.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how you envision this feature working.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context (Optional)
+      description: Publisher portal domain (public URL only), sample sanitized status wording, or screenshots with personal info redacted.

@@ -1,0 +1,96 @@
+# Imperial Submissions Officer — Non-Commercial Source-Available License
+
+Copyright © 2026 Keping Ruan (阮柯平) (also known as Kiasius Reis). All rights reserved.
+
+This software and its associated original source code, user interface, visual
+design, documentation, data schemas, and accompanying materials authored for
+Imperial Submissions Officer (collectively, the "Software") are proprietary and
+protected by copyright and applicable intellectual-property laws worldwide.
+
+Third-party open-source components bundled with or used by the Software
+(including Electron, Chromium, React, better-sqlite3, Drizzle ORM, and their
+dependencies) are NOT owned by Keping Ruan (阮柯平 / Kiasius Reis) and remain
+governed exclusively by their respective open-source licenses as documented in
+`NOTICE` and `third-party-licenses/`. Nothing in this License restricts rights
+granted to you under those third-party open-source licenses with respect to
+those third-party components.
+
+## 1. Ownership
+
+All right, title, and interest in and to the Software (excluding third-party
+open-source components listed in `NOTICE` and `third-party-licenses/`) remain
+the exclusive property of Keping Ruan (阮柯平 / Kiasius Reis). No ownership
+right, patent license, trademark right, or implied commercial license is
+transferred under this License.
+
+## 2. Permitted Personal and Academic Non-Commercial Use
+
+Subject to strict compliance with all terms of this License, Keping Ruan
+(阮柯平 / Kiasius Reis) grants you a limited, revocable, non-exclusive,
+non-transferable, non-sublicensable license to:
+
+1. view and study the publicly published source code;
+2. download, compile, install, and run the Software on devices you own or
+   control solely for your own personal, individual academic research, or
+   non-commercial evaluation purposes; and
+3. use GitHub's built-in fork mechanism solely to prepare and submit bug reports
+   or pull requests back to the official repository at
+   https://github.com/Kiasius/imperial-submissions-officer (provided that you
+   do not publish, promote, market, host, or distribute a standalone fork,
+   mirror, rebranded product, or compiled binary to third parties).
+
+## 3. Strictly Prohibited Uses
+
+Without prior express written permission or a separate signed commercial
+license from Keping Ruan (阮柯平 / Kiasius Reis), you MUST NOT, directly or
+indirectly:
+
+1. **No Commercial Use**: use the Software, in whole or in part, for any
+   commercial, for-profit, paid, revenue-generating, sponsored, commercial
+   consulting, agency, or commercial R&D purpose;
+2. **No Hosted Services or SaaS**: offer, operate, wrap, or expose the
+   Software (or any derivative or automation built on it) as a hosted service,
+   managed service, Software-as-a-Service (SaaS), API service, or multi-user
+   institutional production deployment;
+3. **No Redistribution or Sublicensing**: sell, rent, lease, lend, sublicense,
+   repackage, mirror, publish, or redistribute copies of the Software, its
+   source code, or compiled binaries to third parties (other than the narrow
+   GitHub pull-request fork permitted under Section 2.3);
+4. **No Unauthorized Derivatives**: distribute modified, adapted, translated,
+   rebranded, or derivative works based on the Software;
+5. **No Brand or Asset Misuse**: copy, reuse, or redistribute the project
+   name, logos, application icons, or visual brand identity (see `NOTICE` and
+   `desktop/assets/ASSETS_LICENSE.md`); or
+6. **No Attribution Removal**: remove, obscure, or alter any copyright notice,
+   author attribution, license file, or legal notice contained in the Software.
+
+## 4. Automatic Termination
+
+Any breach of this License automatically and immediately terminates all rights
+granted to you under Section 2. Upon termination, you must immediately cease
+all use of the Software and permanently delete all copies in your possession
+or control.
+
+## 5. No Warranty and Limitation of Liability
+
+THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, AND
+NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY
+CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR
+OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+OR OTHER DEALINGS IN THE SOFTWARE, TO THE FULLEST EXTENT PERMITTED BY
+APPLICABLE LAW.
+
+## 6. Severability
+
+If any provision of this License is held to be invalid or unenforceable under
+applicable law, that provision shall be enforced to the maximum extent
+permitted by law, and the remaining provisions of this License shall remain in
+full force and effect.
+
+## 7. Commercial Licensing and Inquiries
+
+Any use beyond Section 2 requires prior written permission from Keping Ruan
+(阮柯平 / Kiasius Reis). Contact via GitHub:
+https://github.com/Kiasius/imperial-submissions-officer

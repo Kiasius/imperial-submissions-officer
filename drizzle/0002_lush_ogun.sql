@@ -1,0 +1,1 @@
+ALTER TABLE `journals` ADD `archived` integer DEFAULT false NOT NULL;

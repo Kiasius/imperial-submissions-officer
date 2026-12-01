@@ -1,0 +1,84 @@
+{
+  "siteAliases": {
+    "manuscriptcentral.com/demo_s1": "Journal of Demonstration Studies",
+    "editorialmanager.com/demoem": "Review of Example Research"
+  },
+  "journals": [
+    {
+      "names": ["Journal of Demonstration Studies", "JDS"],
+      "issn": "0000-0001",
+      "eissn": "0000-0002",
+      "indexes": ["SSCI"],
+      "ranking": {
+        "provider": "Journal Citation Reports",
+        "source": "Local user-maintained metadata",
+        "releaseYear": 2026,
+        "dataYear": 2025,
+        "jif": 3.4,
+        "quartile": "Q1",
+        "category": "Example Social Sciences",
+        "categoryRank": "12/150",
+        "categories": [
+          {
+            "name": "Example Social Sciences",
+            "edition": "SSCI",
+            "jifQuartile": "Q1",
+            "rank": "12/150"
+          }
+        ],
+        "xinrui": {
+          "provider": "新锐期刊分区表",
+          "source": "Local user-maintained metadata",
+          "year": 2026,
+          "tier": 1,
+          "category": "示例社会科学",
+          "categoryEn": "Example Social Sciences",
+          "top": true,
+          "subcategories": [
+            {
+              "name": "示例跨学科研究",
+              "nameEn": "EXAMPLE INTERDISCIPLINARY STUDIES",
+              "tier": 1
+            }
+          ],
+          "retrievedAt": "2026-01-01"
+        },
+        "retrievedAt": "2026-01-01"
+      }
+    },
+    {
+      "names": ["Review of Example Research", "RER"],
+      "issn": "0000-0003",
+      "eissn": "0000-0004",
+      "indexes": ["ESCI"],
+      "ranking": {
+        "provider": "Journal Citation Reports",
+        "source": "Local user-maintained metadata",
+        "releaseYear": 2026,
+        "dataYear": 2025,
+        "jif": 1.8,
+        "quartile": "Q2",
+        "category": "Example Humanities",
+        "categoryRank": "45/120",
+        "xinrui": {
+          "provider": "新锐期刊分区表",
+          "source": "Local user-maintained metadata",
+          "year": 2026,
+          "tier": 3,
+          "category": "示例人文学科",
+          "categoryEn": "Example Humanities",
+          "top": false,
+          "subcategories": [
+            {
+              "name": "示例方法论",
+              "nameEn": "EXAMPLE METHODOLOGY",
+              "tier": 3
+            }
+          ],
+          "retrievedAt": "2026-01-01"
+        },
+        "retrievedAt": "2026-01-01"
+      }
+    }
+  ]
+}
