@@ -10,10 +10,11 @@
 
 <p align="center">
   <a href="./README.md">English</a> ·
+  <a href="#核心优势">核心优势</a> ·
   <a href="#支持的投稿与预印本平台">支持平台</a> ·
+  <a href="#界面实拍内置-demo-样例">界面截图</a> ·
   <a href="#安装方式">安装方式</a> ·
-  <a href="./SECURITY.md">安全模型</a> ·
-  <a href="./CONTRIBUTING.md">参与贡献</a>
+  <a href="./SECURITY.md">安全模型</a>
 </p>
 
 <p align="center">
@@ -24,18 +25,37 @@
   <a href="./LICENSE"><img alt="非商业严格版权保护" src="https://img.shields.io/badge/License-非商业严格版权保护-b91c1c?style=flat-square" /></a>
 </p>
 
+<p align="center">
+  <img src="./docs/demo-workbench.png" alt="Imperial Submissions Officer 主工作台与右侧详情栏（内置虚构 Demo 样例，展示状态日期、返修期限与 JCR/新锐分区）" width="100%" />
+</p>
+
 所有数据保存在本机 SQLite 数据库中，无云端账号、无遥测上报、无第三方托管服务。
 
 ## 解决什么问题
 
 同时管理多篇在投论文时，ScholarOne、Editorial Manager、Springer Nature SNAPP、Taylor & Francis、MDPI、Research Square 和 SSRN 的状态分散在多个网页和表格中，容易混淆期刊真实状态日期与软件检查日期，也难以系统复盘跨期刊改投周期。
 
-Imperial Submissions Officer 以三层关系（`论文 Paper -> 多次投稿 Submission -> 状态事件 Status Event`）在本地工作台统一管理：
+Imperial Submissions Officer 以三层关系（`论文 Paper -> 多次投稿 Submission -> 状态事件 Status Event`）在本地工作台统一管理整个学术发表周期。
 
-- **严格区分期刊事件日期与检查日期**：后台轮询时间不会覆盖期刊状态日期，也不污染审稿耗时统计。
-- **人工修正优先**：用户手工修正的标题、状态或日期在后续自动同步中保持优先，不被覆盖。
-- **完整多刊改投历史**：同一篇论文的直接拒稿（Desk Reject）、外审后拒稿、返修与改投记录归集在同一条生命周期下。
-- **离线投稿分析**：统计外审进入率、录用率、初审/拒稿/录用中位耗时、12 周以上长等待分布与 2 个月催稿宽限期、月度投稿/决定节奏，以及基于用户本地目录的 **JCR** 与 **新锐期刊分区表（XR-Scholar）** 分布，支持点击展开查看 `ESCI` / `SSCI` / `AHCI` / `SCIE` 及 `Unclassified / 未收录` 期刊与对应稿件明细。
+## 核心优势
+
+- **7 大主流学术平台统一聚合 + 期刊级会话隔离**：同时覆盖 ScholarOne、Editorial Manager / Elsevier、Springer Nature SNAPP、Taylor & Francis、MDPI SuSy、Research Square 与 SSRN；每个期刊站点或账户拥有独立的 Chromium Cookie 分区，绝不串号，遇到 MFA / CAPTCHA / Cloudflare 时优雅暂停交回人工登录，不触碰出版商安全边界。
+- **严格区分“期刊真实事件日期”与“检查日期”**：后台轮询不会覆盖期刊原始状态日期，也不会因为重复检查生成冗余节点、重置等待天数，或在平台缺失决定日期时伪造 `0d` 审稿耗时。
+- **完整保留多刊改投生命周期**：同一篇论文的直接拒稿（Desk Reject）、外审后拒稿、`.R1`/`.R2` 返修与改投全部按时间串联，告别 Excel 改投一次就覆盖旧历史的问题。
+- **人工修正永远优先**：平台偶发状态表述模糊或日期滞后时，用户手工修正的标题、状态或日期保存在独立覆盖表中，后续自动同步绝不覆盖，同时保留最新自动观测值供随时一键还原。
+- **面向科研复盘的离线投稿分析**：内置审稿漏斗（清晰区分**确认直接拒稿**与**外审后拒稿**）、各阶段中位耗时、**12 周长等待预警 + 2 个月催稿宽限期追踪**、月度投稿/决定节奏柱状图，以及基于用户本地目录的 **2026 JCR 与 2026 新锐期刊分区表（XR-Scholar）** 组合统计与 `SSCI / AHCI / SCIE / ESCI / 未收录` 点击钻取明细。
+- **100% 本地优先隐私安全 + 极低空闲开销**：未发表论文标题、审稿信件、SQLite（`0600` 权限）与可选 macOS Keychain 加密凭据全部仅留在你的 Mac 上，零云端依赖、零遥测；后台隐藏同步窗口空闲 3 分钟自动销毁回收内存（空闲 CPU 中位数 `0.00%`、唤醒 `0.00/s`）；全新空白安装首次打开即带 3 篇虚构 Demo 论文，开箱即可完整体验。
+
+### 与传统管理方式对比
+
+| 维度 | Excel / Notion 手工表格 | 浏览器书签逐个登录 | Imperial Submissions Officer |
+| --- | --- | --- | --- |
+| 多平台状态同步 | 纯手工复制粘贴 | 逐个打开网页、反复登录 | 7 大平台一键同步 + 本地定时后台巡检 |
+| 多期刊会话隔离 | 无 | 同浏览器 Cookie 易在期刊间串号 | 每个期刊站点 / 账户独立 Chromium 分区 |
+| 跨期刊改投历史 | 扁平表格易覆盖或割裂记录 | 拒稿归档后难以回溯 | 三层模型完整串联 `论文 -> 多次投稿 -> 时间线` |
+| 期刊日期与检查时间 | 极易混为一谈 | 仅能看当前单点状态 | 严格分离并自动折叠轮询噪声，耗时统计更真实 |
+| 投稿复盘与分区分析 | 手写公式，耗时易错 | 无 | 内置漏斗、中位耗时、12 周预警与 JCR / 新锐分区钻取 |
+| 未发表稿件隐私 | 常托管于第三方云文档 | 分散残留于日常浏览器 | 100% 本机 SQLite（`0600`）+ Keychain，零遥测 |
 
 ## 支持的投稿与预印本平台
 
@@ -122,12 +142,28 @@ codesign --force --deep --sign - "release/mac-arm64/Imperial Submissions Officer
 npm run desktop:release
 ```
 
-## 界面概览
+## 界面实拍（内置 Demo 样例）
 
-- **工作台（Papers）**：支持拖拽排序与列宽调整（`Paper`、`Journal`、`Status`、`Status date`、`Days in status`、`Attempts`、`Last checked`、`JCR (2026)`、`新锐 (2026)`），内置待处理、等待超过 12 周、JCR 分区与新锐分区/Top 期刊快捷筛选。全新空白安装首次启动时会自动加载 3 篇明确标为虚构的演示论文（`SAMPLE-001`–`SAMPLE-003`），方便开箱体验全部视图；删除后不会再自动生成，也不会影响已有真实数据的本地数据库。
-- **右侧详情栏**：顶部置顶 **Status tracking** 操作卡（`Sync now`、`Open only`、`Open & update`），下方依次展示 2026 JCR 与 2026 新锐分区详情、投稿字段明细、催稿宽限期记录、多刊投稿历史与按最新时间倒序排列的状态时间线。
-- **投稿分析（Submission analytics）**：完整审稿漏斗（区分确认直接拒稿、外审后拒稿与历史阶段未记录拒稿）、审稿耗时分布、等待时长分桶、月度投稿/决定节奏柱状图、JCR 与新锐分区表，以及 `ESCI` / `SSCI` / `AHCI` / `SCIE` 和 `Unclassified / 未收录` 期刊的点击钻取明细。
-- **系统语言适配**：分区表与分析明细标签会根据 macOS 系统语言自动切换简体中文与英文。
+以下截图均直接截取自软件首次启动自动加载的虚构 Demo 数据（`SAMPLE-001`–`SAMPLE-003`）：
+
+- **工作台（Papers）与右侧详情栏** *（见顶部首图）*：支持拖拽排序与列宽调整（`Paper`、`Journal`、`Status`、`Status date`、`Days in status`、`Attempts`、`Last checked`、`JCR (2026)`、`新锐 (2026)`），内置待处理、等待超过 12 周、JCR 分区与新锐分区/Top 期刊快捷筛选；右侧同步展示 2026 JCR 与新锐分区卡片、返修倒计时与多刊投稿历史。全新空白安装首次启动时会自动加载 3 篇明确标为虚构的演示论文（`SAMPLE-001`–`SAMPLE-003`），删除后不会再自动生成，也不会影响已有真实数据的本地数据库。
+- **全局状态时间线与平台连接面板**：完整呈现跨论文期刊事件时间线（自动折叠轮询噪声，期刊真实日期与首次检测时间分列显示并支持逐条编辑），右侧集中管理 7 大平台连接、本地定时调度器以及 JSON 一键备份/恢复。
+
+<p align="center">
+  <img src="./docs/demo-detail-timeline.png" alt="全局状态时间线与 7 大出版商平台连接及本地 JSON 备份面板" width="100%" />
+</p>
+
+- **离线投稿分析（审稿漏斗、耗时与长等待队列）**：基于真实期刊日期离线计算外审进入率、录用率、首次审稿决定中位耗时、录用耗时，以及 `84+ days (12w+)` 长等待分布与等待最久稿件提醒。
+
+<p align="center">
+  <img src="./docs/demo-analytics.png" alt="离线投稿分析页面：审稿漏斗、中位耗时分布与 12 周以上长等待提醒" width="100%" />
+</p>
+
+- **期刊分区、索引覆盖与点击钻取**：并列统计 2026 JCR 分区与 2026 新锐期刊分区（含 Top 期刊数），支持点击 `SSCI`、`AHCI`、`SCIE`、`ESCI` 或 `Unclassified / 未收录` 卡片展开对应期刊与稿件明细，并记录催稿与 2 个月宽限期状态；分区与分析明细标签会根据 macOS 系统语言自动切换简体中文与英文。
+
+<p align="center">
+  <img src="./docs/demo-analytics-portfolio.png" alt="2026 JCR 与新锐分区统计表及 SSCI 索引点击钻取明细" width="100%" />
+</p>
 
 ## 本地存储与隐私
 

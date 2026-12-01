@@ -10,10 +10,11 @@
 
 <p align="center">
   <a href="./README_CN.md">简体中文</a> ·
+  <a href="#core-advantages">Core Advantages</a> ·
   <a href="#supported-platforms">Supported Platforms</a> ·
+  <a href="#interface-walkthrough">Screenshots</a> ·
   <a href="#installation">Installation</a> ·
-  <a href="./SECURITY.md">Security</a> ·
-  <a href="./CONTRIBUTING.md">Contributing</a>
+  <a href="./SECURITY.md">Security</a>
 </p>
 
 <p align="center">
@@ -24,18 +25,37 @@
   <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Non--Commercial%20All%20Rights%20Reserved-b91c1c?style=flat-square" /></a>
 </p>
 
+<p align="center">
+  <img src="./docs/demo-workbench.png" alt="Imperial Submissions Officer main workbench and detail drawer showing built-in fictional demo papers, status dates, deadlines, and JCR / XR-Scholar partitions" width="100%" />
+</p>
+
 All data stays in a local SQLite database on your Mac. There is no cloud account, no telemetry, and no hosted server.
 
 ## Why It Exists
 
 Managing multiple active papers across ScholarOne, Editorial Manager, Springer Nature SNAPP, Taylor & Francis, MDPI, Research Square, and SSRN usually means juggling dozens of tabs and spreadsheets, losing exact journal event dates, or misreading long waiting periods.
 
-Imperial Submissions Officer models the actual academic lifecycle (`Paper -> multiple Submissions -> timestamped Status Events`) in one local workbench:
+Imperial Submissions Officer models the actual academic lifecycle (`Paper -> multiple Submissions -> timestamped Status Events`) in one local workbench.
 
-- **Journal event dates stay distinct from check dates**: polling timestamps never overwrite publisher status dates or distort turnaround metrics.
-- **Manual edits take precedence**: user-corrected titles, dates, or statuses survive future automatic syncs.
-- **Multi-journal resubmission history**: desk rejections, post-review rejections, revisions, and transfers remain linked under one paper record.
-- **Built-in offline analytics**: turnaround medians (desk reject, first reviewed decision, acceptance), waiting distribution with 2-month follow-up grace periods, monthly submission/decision cadence, and portfolio breakdowns across user-provided local **JCR** and **XR-Scholar (新锐期刊分区表)** catalogues, including interactive drilldowns for ESCI and unclassified journals.
+## Core Advantages
+
+- **7 major academic platforms in one isolated workbench**: unifies ScholarOne, Editorial Manager / Elsevier, Springer Nature SNAPP, Taylor & Francis, MDPI SuSy, Research Square, and SSRN with per-journal / per-account Chromium cookie partitions so sibling journals never collide.
+- **Provenance-first dates that never lie**: publisher status dates stay strictly separate from polling/check timestamps. Repeated checks update observation metadata without inflating timeline nodes, resetting wait counters, or fabricating `0d` durations when a portal omits a decision date.
+- **True multi-journal resubmission history**: desk rejections, post-review rejections, `.R1`/`.R2` revision rounds, and cross-journal transfers stay linked under one paper instead of overwriting earlier attempts in a flat spreadsheet row.
+- **Manual edits always win**: user-corrected titles, statuses, or dates are stored in a dedicated override table so future automatic syncs never wipe manual corrections, while keeping the latest automatic observation available for one-click reset.
+- **Decision-grade offline analytics**: tracks peer-review reach, acceptance rate, turnaround medians (separating confirmed desk rejections from post-review rejections), 12+ week waiting alerts with 2-month post-inquiry follow-up grace windows, monthly cadence charts, and optional offline **2026 JCR** and **2026 XR-Scholar (新锐期刊分区表)** portfolio drilldowns.
+- **100% local-first privacy & negligible idle footprint**: unpublished titles, editorial correspondence, SQLite (`0600`), and optional macOS Keychain encrypted credentials never leave your Mac. Background sync renderers self-evict after 3 minutes of inactivity (`0.00%` median idle CPU, `0.00/s` wakeups), and fresh installations open with 3 fictional demo papers ready to explore immediately.
+
+### How It Compares
+
+| Capability | Manual Spreadsheet / Notion | Browser Bookmarks & Portal Tabs | Imperial Submissions Officer |
+| --- | --- | --- | --- |
+| Multi-platform status sync | Manual copy-paste | Open each portal & sign in repeatedly | One-click & scheduled local sync across 7 platforms |
+| Per-journal cookie isolation | N/A | Shared browser cookies conflict across journals | Isolated Chromium partition per journal / account |
+| Multi-journal resubmission chain | Flat rows overwrite or fragment history | Lost when rejected or archived | Linked `Paper -> Submissions -> Status Events` |
+| Journal date vs check date | Easily mixed up | Only current status visible | Stored separately; monitoring noise collapsed |
+| Offline turnaround & tier analytics | Manual formulas, brittle dates | None | Built-in funnel, medians, 12w+ alerts, JCR / XR-Scholar drilldowns |
+| Privacy for unpublished manuscripts | Often synced to third-party cloud | Scattered across browser sessions | 100% local SQLite (`0600`) + macOS Keychain, zero telemetry |
 
 ## Supported Platforms
 
@@ -122,12 +142,28 @@ To build a clean, forensically verified release archive with `SHA256SUMS.txt`:
 npm run desktop:release
 ```
 
-## Interface Overview
+## Interface Walkthrough
 
-- **Workbench (`Papers`)**: sortable and resizable columns (`Paper`, `Journal`, `Status`, `Status date`, `Days in status`, `Attempts`, `Last checked`, `JCR (2026)`, `XR-Scholar (2026)`), quick filters for action required, 12+ week waits, JCR quartiles, and XR-Scholar tiers/Top journals. First launch on an empty database preloads 3 clearly marked fictional demo papers (`SAMPLE-001`–`SAMPLE-003`) so you can explore every view immediately; deleting them permanently removes them and existing databases are never modified.
-- **Submission Detail Drawer**: puts the **Status tracking** card (`Sync now`, `Open only`, `Open & update`) directly at the top, followed by 2026 JCR and 2026 XR-Scholar partition details, metadata, follow-up grace tracking, paper submission history, and newest-first status timeline.
-- **Analytics (`Submission analytics`)**: peer-review funnel (separating confirmed desk rejections, post-review rejections, and stage-unrecorded historical rejections), decision turnaround distributions, waiting buckets, monthly cadence chart, JCR and XR-Scholar tier tables, and clickable drilldowns for `ESCI` / `SSCI` / `AHCI` / `SCIE` and `Unclassified` journals.
-- **Localization**: UI labels for XR-Scholar partitions and analytics drilldowns automatically switch between English and Simplified Chinese based on the macOS system language.
+All screenshots below are captured directly from the built-in fictional first-run demo (`SAMPLE-001`–`SAMPLE-003`):
+
+- **Workbench (`Papers`) & Detail Drawer** *(shown at top)*: sortable and resizable columns (`Paper`, `Journal`, `Status`, `Status date`, `Days in status`, `Attempts`, `Last checked`, `JCR (2026)`, `XR-Scholar (2026)`), quick filters for action required, 12+ week waits, JCR quartiles, and XR-Scholar tiers/Top journals. First launch on an empty database preloads 3 clearly marked fictional demo papers (`SAMPLE-001`–`SAMPLE-003`) so you can explore every view immediately; deleting them permanently removes them and existing databases are never modified.
+- **Timeline & Platform Connections**: full cross-paper status history with monitoring noise collapsed (`journal date` shown separately from `first detected`), inline event editing, 7 platform connector cards, local scheduler status, and one-click JSON backup/restore.
+
+<p align="center">
+  <img src="./docs/demo-detail-timeline.png" alt="Global status timeline with separate journal and detection dates alongside platform connector controls and JSON backup" width="100%" />
+</p>
+
+- **Submission Analytics (Funnel, Turnaround & Waiting Queue)**: peer-review funnel separating confirmed desk rejections, post-review rejections, and stage-unrecorded rejections, verified turnaround medians, `84+ days (12w+)` waiting distribution, and longest-waiting manuscripts.
+
+<p align="center">
+  <img src="./docs/demo-analytics.png" alt="Offline submission analytics showing peer-review funnel, turnaround medians, and 12+ week active waiting distribution" width="100%" />
+</p>
+
+- **Journal Tier, Index & JIF Portfolio**: 2026 JCR quartiles, 2026 XR-Scholar tier/Top summary, interactive index drilldowns (`SSCI`, `AHCI`, `SCIE`, `ESCI`, `Unclassified`) listing matching journals and submissions, and follow-up grace-window counters. Labels automatically switch between English and Simplified Chinese based on the macOS system language.
+
+<p align="center">
+  <img src="./docs/demo-analytics-portfolio.png" alt="Journal tier, index coverage, and interactive SSCI drilldown alongside follow-up tracking" width="100%" />
+</p>
 
 ## Local Data and Privacy
 
