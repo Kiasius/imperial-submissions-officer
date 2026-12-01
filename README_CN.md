@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./public/brand-logo.png" alt="Imperial Submissions Officer" width="88" height="88" />
+  <img src="./desktop/assets/app-icon.png" alt="Imperial Submissions Officer" width="96" height="96" />
 </p>
 
 <h1 align="center">Imperial Submissions Officer（帝国投稿官）</h1>
